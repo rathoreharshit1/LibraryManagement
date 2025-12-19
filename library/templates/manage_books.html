@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4 animate__animated animate__fadeIn">
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-primary fw-bold">
+            <i class="fas fa-book"></i> Manage Books
+        </h2>
+        <a href="{% url 'add_book' %}" class="btn btn-success shadow-sm">
+            <i class="fas fa-plus"></i> Add New Book
+        </a>
+    </div>
+
+    <!-- Book Table -->
+    <div class="table-responsive">
+        <table class="table table-hover table-striped table-bordered shadow-lg">
+            <thead class="table-dark">
+                <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>ISBN</th>
+                    <th>Total Stock</th>
+                    <th>Available Stock</th>
+                    <th>Damaged Books</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for book in books %}
+                <tr class="align-middle">
+                    <td class="fw-semibold">{{ book.title }}</td>
+                    <td>{{ book.author }}</td>
+                    <td>{{ book.isbn }}</td>
+                    <td>{{ book.total_stock }}</td>
+                    <td class="text-success fw-bold">{{ book.available_stock }}</td>
+                    <td class="text-danger fw-bold">{{ book.damaged_books }}</td>
+                    <td>
+                        <a href="" class="btn btn-sm btn-primary">
+                            <i class="fas fa-edit"></i> Edit
+                        </a>
+                        <a href="" class="btn btn-sm btn-danger">
+                            <i class="fas fa-trash"></i> Delete
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="text-center text-muted">No books available</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

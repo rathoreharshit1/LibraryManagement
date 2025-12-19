@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4 animate__animated animate__fadeIn">
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-primary fw-bold">
+            <i class="fas fa-book-reader"></i> My Issued Books
+        </h2>
+    </div>
+
+    <!-- Issued Books Table -->
+    <div class="table-responsive">
+        <table class="table table-hover table-striped table-bordered shadow-lg">
+            <thead class="table-dark">
+                <tr>
+                    <th>Book</th>
+                    <th>Issue Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for book in issued_books %}
+                <tr class="align-middle">
+                    <td class="fw-semibold">{{ book.book.title }}</td>
+                    <td>{{ book.issue_date }}</td>
+                    <td>
+                        {% if book.status == 'Issued' %}
+                            <span class="badge bg-primary">Issued</span>
+                        {% elif book.status == 'Returned' %}
+                            <span class="badge bg-success">Returned</span>
+                        {% elif book.status == 'Overdue' %}
+                            <span class="badge bg-warning text-dark">Overdue</span>
+                        {% else %}
+                            <span class="badge bg-danger">Damaged</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3" class="text-center text-muted">No books issued yet</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12 text-center">
+            <h2 class="fw-bold text-primary">Welcome, {{ user.username }}!</h2>
+            <p class="lead">Manage your books and requests easily.</p>
+        </div>
+    </div>
+
+    <!-- Dashboard Cards -->
+    <div class="row mt-4">
+        {% if user.profile.role == 'admin' %}
+            <!-- Admin Dashboard Options -->
+            <div class="col-md-4">
+                <div class="card shadow-lg">
+                    <div class="card-body text-center">
+                        <i class="fas fa-book fs-1 text-primary"></i>
+                        <h5 class="card-title mt-2">Manage Books</h5>
+                        <p class="card-text">Add, update, or remove books from the library.</p>
+                        <a href="{% url 'add_book' %}" class="btn btn-primary">Manage Books</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-lg">
+                    <div class="card-body text-center">
+                        <i class="fas fa-tasks fs-1 text-success"></i>
+                        <h5 class="card-title mt-2">Book Requests</h5>
+                        <p class="card-text">Approve or reject student book requests.</p>
+                        <a href="{% url 'manage_requests' %}" class="btn btn-success">View Requests</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-lg">
+                    <div class="card-body text-center">
+                        <i class="fas fa-chart-bar fs-1 text-warning"></i>
+                        <h5 class="card-title mt-2">Library Summary</h5>
+                        <p class="card-text">View issued, damaged books, and overall library status.</p>
+                        <a href="{% url 'library_summary' %}" class="btn btn-warning">View Summary</a>
+                    </div>
+                </div>
+            </div>
+
+        {% elif user.profile.role == 'student' %}
+            <!-- Student Dashboard Options -->
+            <div class="col-md-4">
+                <div class="card shadow-lg">
+                    <div class="card-body text-center">
+                        <i class="fas fa-book-open fs-1 text-primary"></i>
+                        <h5 class="card-title mt-2">View Books</h5>
+                        <p class="card-text">Explore the available books in the library.</p>
+                        <a href="{% url 'view_books' %}" class="btn btn-primary">Browse Books</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-lg">
+                    <div class="card-body text-center">
+                        <i class="fas fa-check-circle fs-1 text-success"></i>
+                        <h5 class="card-title mt-2">My Issued Books</h5>
+                        <p class="card-text">See the books you have borrowed.</p>
+                        <a href="{% url 'my_issued_books' %}" class="btn btn-success">View My Books</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-lg">
+                    <div class="card-body text-center">
+                        <i class="fas fa-clipboard-list fs-1 text-warning"></i>
+                        <h5 class="card-title mt-2">My Requests</h5>
+                        <p class="card-text">Track the status of your book requests.</p>
+                        <a href="{% url 'my_requests' %}" class="btn btn-warning">Check Requests</a>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

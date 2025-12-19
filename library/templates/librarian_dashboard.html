@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center text-primary fw-bold animate__animated animate__fadeInDown">Librarian Dashboard</h2>
+    <p class="text-center text-muted">Welcome, <strong>{{ user.username }}</strong>! Manage the library system efficiently.</p>
+
+    <div class="row mt-4">
+        <!-- Add Book -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-lg border-0 animate__animated animate__fadeInUp">
+                <div class="card-body text-center">
+                    <i class="fas fa-book-open text-primary fa-3x mb-3"></i>
+                    <h5 class="card-title fw-bold">Add New Books</h5>
+                    <p class="card-text">Add books to the library collection.</p>
+                    <a href="{% url 'add_book' %}" class="btn btn-primary btn-sm">Go</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Manage Books -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-lg border-0 animate__animated animate__fadeInUp">
+                <div class="card-body text-center">
+                    <i class="fas fa-box text-success fa-3x mb-3"></i>
+                    <h5 class="card-title fw-bold">Manage Book Stock</h5>
+                    <p class="card-text">Edit or remove books from inventory.</p>
+                    <a href="{% url 'manage_books' %}" class="btn btn-success btn-sm">Go</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Approve/Reject Requests -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-lg border-0 animate__animated animate__fadeInUp">
+                <div class="card-body text-center">
+                    <i class="fas fa-check-circle text-warning fa-3x mb-3"></i>
+                    <h5 class="card-title fw-bold">Approve/Reject Requests</h5>
+                    <p class="card-text">Handle book requests from students.</p>
+                    <a href="{% url 'manage_requests' %}" class="btn btn-warning btn-sm">Go</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Issue Books -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-lg border-0 animate__animated animate__fadeInUp">
+                <div class="card-body text-center">
+                    <i class="fas fa-hand-paper text-info fa-3x mb-3"></i>
+                    <h5 class="card-title fw-bold">Issue Books</h5>
+                    <p class="card-text">Directly issue books to students.</p>
+                    <a href="#" class="btn btn-info btn-sm">Go</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- View Issued & Damaged Books -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-lg border-0 animate__animated animate__fadeInUp">
+                <div class="card-body text-center">
+                    <i class="fas fa-exclamation-circle text-danger fa-3x mb-3"></i>
+                    <h5 class="card-title fw-bold">View Issued & Damaged Books</h5>
+                    <p class="card-text">Check the status of books.</p>
+                    <a href="#" class="btn btn-danger btn-sm">Go</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Issued Books Summary -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-lg border-0 animate__animated animate__fadeInUp">
+                <div class="card-body text-center">
+                    <i class="fas fa-list-alt text-secondary fa-3x mb-3"></i>
+                    <h5 class="card-title fw-bold">Issued Books</h5>
+                    <p class="card-text">View all issued books and history.</p>
+                    <a href="{% url 'issued_books_summary' %}" class="btn btn-secondary btn-sm">Go</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Library Summary -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-lg border-0 animate__animated animate__fadeInUp">
+                <div class="card-body text-center">
+                    <i class="fas fa-chart-bar text-dark fa-3x mb-3"></i>
+                    <h5 class="card-title fw-bold">Library Summary</h5>
+                    <p class="card-text">Overall statistics of the library.</p>
+                    <a href="{% url 'library_summary' %}" class="btn btn-dark btn-sm">Go</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="text-center mt-4">
+    <a href="{% url 'logout' %}" class="btn btn-outline-danger btn-lg">
+        <i class="fas fa-sign-out-alt"></i> Logout
+    </a>
+</div>
+
+{% endblock %}

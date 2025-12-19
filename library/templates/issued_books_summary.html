@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center text-primary fw-bold animate__animated animate__fadeInDown">Issued Books Summary</h2>
+
+    <div class="table-responsive mt-4">
+        <table class="table table-striped table-hover shadow-lg animate__animated animate__fadeInUp">
+            <thead class="bg-primary text-white">
+                <tr>
+                    <th>Student</th>
+                    <th>Book</th>
+                    <th>Issue Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for book in issued_books %}
+                <tr>
+                    <td class="fw-bold">{{ book.student.username }}</td>
+                    <td>{{ book.book.title }}</td>
+                    <td>{{ book.issue_date }}</td>
+                    <td>
+                        {% if book.status == "issued" %}
+                            <span class="badge bg-success">Issued</span>
+                        {% elif book.status == "returned" %}
+                            <span class="badge bg-secondary">Returned</span>
+                        {% elif book.status == "damaged" %}
+                            <span class="badge bg-danger">Damaged</span>
+                        {% else %}
+                            <span class="badge bg-warning">{{ book.status }}</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{% url 'mark_damaged' book.id %}" class="btn btn-sm btn-danger">Mark as Damaged</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center text-muted">No issued books found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

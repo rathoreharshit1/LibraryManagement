@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5 animate__animated animate__fadeIn">
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-primary text-white text-center">
+            <h2><i class="fas fa-user-graduate"></i> Student Dashboard</h2>
+        </div>
+        <div class="card-body text-center">
+            <h4 class="fw-bold">Welcome, {{ user.username }}!</h4>
+            <p class="text-muted">Browse available books and request issues.</p>
+
+            <div class="list-group mt-3">
+                <a href="{% url 'view_books' %}" class="list-group-item list-group-item-action">
+                    <i class="fas fa-book"></i> View Books Stock
+                </a>
+                <a href="{% url 'view_books' %}" class="list-group-item list-group-item-action">
+                    <i class="fas fa-book-open"></i> View Available Books
+                </a>
+                <a href="{% url 'my_issued_books' %}" class="list-group-item list-group-item-action">
+                    <i class="fas fa-list"></i> My Issued Books
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <i class="fas fa-hand-paper"></i> Request a Book
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <i class="fas fa-file-alt"></i> View Issued Books
+                </a>
+            </div>
+
+            <a href="{% url 'logout' %}" class="btn btn-danger mt-4">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

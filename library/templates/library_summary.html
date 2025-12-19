@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center text-primary fw-bold animate__animated animate__fadeInDown">Library Summary</h2>
+    <p class="text-center text-muted">Overview of the library's current status</p>
+
+    <div class="row mt-4">
+        <!-- Total Books -->
+        <div class="col-md-3 mb-4">
+            <div class="card shadow-lg border-0 animate__animated animate__fadeInUp">
+                <div class="card-body text-center">
+                    <i class="fas fa-book text-primary fa-3x mb-3"></i>
+                    <h5 class="card-title fw-bold">Total Books</h5>
+                    <p class="card-text display-5">{{ total_books }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Issued -->
+        <div class="col-md-3 mb-4">
+            <div class="card shadow-lg border-0 animate__animated animate__fadeInUp">
+                <div class="card-body text-center">
+                    <i class="fas fa-hand-paper text-warning fa-3x mb-3"></i>
+                    <h5 class="card-title fw-bold">Total Issued</h5>
+                    <p class="card-text display-5">{{ total_issued }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Damaged -->
+        <div class="col-md-3 mb-4">
+            <div class="card shadow-lg border-0 animate__animated animate__fadeInUp">
+                <div class="card-body text-center">
+                    <i class="fas fa-exclamation-circle text-danger fa-3x mb-3"></i>
+                    <h5 class="card-title fw-bold">Total Damaged</h5>
+                    <p class="card-text display-5">{{ total_damaged }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Available Stock -->
+        <div class="col-md-3 mb-4">
+            <div class="card shadow-lg border-0 animate__animated animate__fadeInUp">
+                <div class="card-body text-center">
+                    <i class="fas fa-box text-success fa-3x mb-3"></i>
+                    <h5 class="card-title fw-bold">Available Stock</h5>
+                    <p class="card-text display-5">{{ available_stock }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="text-center mt-4">
+    <a href="{% url 'librarian_dashboard' %}" class="btn btn-outline-secondary btn-lg">
+        <i class="fas fa-arrow-left"></i> Back to Dashboard
+    </a>
+</div>
+
+{% endblock %}

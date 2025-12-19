@@ -1,0 +1,46 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="card shadow-lg p-4 border-0 animate__animated animate__fadeIn">
+        <div class="card-body">
+            <h2 class="text-center text-primary fw-bold">Login</h2>
+            <p class="text-center text-muted">Enter your credentials to access the system</p>
+
+            <form method="POST" class="mt-4">
+                {% csrf_token %}
+                
+                <!-- Username Field -->
+                <div class="mb-3">
+                    <label for="username" class="form-label fw-semibold">
+                        <i class="fas fa-user"></i> Username
+                    </label>
+                    <input type="text" id="username" name="username" class="form-control" placeholder="Enter your username" required>
+                </div>
+
+                <!-- Password Field -->
+                <div class="mb-3">
+                    <label for="password" class="form-label fw-semibold">
+                        <i class="fas fa-lock"></i> Password
+                    </label>
+                    <input type="password" id="password" name="password" class="form-control" placeholder="Enter your password" required>
+                </div>
+
+                <!-- Login Button -->
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </div>
+            </form>
+
+            <!-- Register Link -->
+            <p class="text-center mt-3">
+                Don't have an account? 
+                <a href="{% url 'register' %}" class="text-decoration-none fw-bold">Register Here</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
